@@ -47,9 +47,9 @@
 
   --font-sans: 'Plus Jakarta Sans', 'Almarai', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-outfit: 'Outfit', 'Almarai', sans-serif;
-  --font-arabic: 'Almarai', 'Amiri', sans-serif;
-  --font-almarai: 'Almarai', sans-serif;
-  --font-quran: 'Amiri', serif;
+  --font-arabic: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif;
+  --font-almarai: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif;
+  --font-quran: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   --font-serif: 'Merriweather', Georgia, serif;
 
   --reader-font-size: 1.06rem;
@@ -91,13 +91,19 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -346,6 +352,8 @@ body {
   position: sticky;
   top: 68px;
   z-index: 45;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .nav-container {
@@ -705,7 +713,7 @@ body {
   display: inline !important;
   direction: rtl !important;
   unicode-bidi: isolate;
-  font-family: 'Almarai', sans-serif !important;
+  font-family: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif !important;
   font-size: 1.05em !important;
   font-weight: 700 !important;
   margin: 0 2px !important;
@@ -714,7 +722,7 @@ body {
 }
 
 .arabic-inline-almarai {
-  font-family: 'Almarai', sans-serif !important;
+  font-family: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif !important;
   font-size: 1.06em !important;
   font-weight: 700 !important;
   color: var(--gold-light, #FDE047) !important;
@@ -735,6 +743,8 @@ body {
    ========================================================================== */
 .content-workspace {
   flex-grow: 1;
+  min-width: 0;
+  width: 100%;
   padding: 1.5rem 2.2rem 4rem;
   max-width: 960px;
   margin: 0 auto;
@@ -909,7 +919,7 @@ body {
 }
 
 .banner-arabic-gold {
-  font-family: 'Almarai', sans-serif !important;
+  font-family: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif !important;
   font-size: 1.55rem;
   font-weight: 800;
   color: var(--gold-light) !important;
@@ -942,7 +952,7 @@ body {
 
 /* 1. Teks Arab Al-Quran di Atas (Amiri Gold Menyala, Besar & Berbaris) */
 .quran-arabic {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.68rem;
   font-weight: 700;
   color: var(--gold-amiri) !important;
@@ -958,7 +968,7 @@ body {
 }
 
 .verse-arabic {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.55rem !important;
   font-weight: 700 !important;
   color: var(--gold-amiri, #FBBF24) !important;
@@ -1006,7 +1016,7 @@ body {
 
 /* Poetry Arabic Box */
 .poetry-arabic-box {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.45rem;
   color: var(--gold-light);
   text-align: center;
@@ -1030,6 +1040,8 @@ body {
   font-size: var(--reader-font-size);
   line-height: var(--reader-line-height);
   color: var(--text-main);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .chapter-heading {
@@ -1260,7 +1272,7 @@ body {
 }
 
 .quote-ar-snippet {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.25rem;
   font-weight: 700;
   color: #F6E08E !important;
@@ -1323,7 +1335,7 @@ body {
 
 /* Amiri Gold Style for Quotes */
 .quote-ar-snippet.font-amiri-style {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.25rem !important;
   font-weight: 700 !important;
   color: #F6E08E !important;
@@ -1333,7 +1345,7 @@ body {
 
 /* Almarai Gold Style for Quotes */
 .quote-ar-snippet.font-almarai-style {
-  font-family: 'Almarai', sans-serif !important;
+  font-family: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   color: #F6E08E !important;
@@ -1878,6 +1890,47 @@ body {
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
+  .app-header {
+    height: auto;
+    min-height: 60px;
+    padding: 6px 0;
+  }
+
+  .header-container {
+    padding: 0 0.75rem;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .brand-wrapper {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 0.96rem;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .brand-text .ar-badge {
+    font-size: 1.05rem;
+  }
+
+  .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .risalah-nav {
+    top: 60px;
+  }
+
   .header-mode-tabs {
     display: none;
     /* Ditolak ke sub-bar jika mobile */
@@ -1950,7 +2003,7 @@ body {
 .chapter-card .arabic-inline-almarai,
 .chapter-title [lang="ar"],
 .arabic-inline-almarai {
-  font-family: 'Almarai', sans-serif !important;
+  font-family: 'Almarai', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', sans-serif !important;
   font-size: 1.08em !important;
   font-weight: 700 !important;
   color: var(--gold-light, #FDE047) !important;
@@ -1990,7 +2043,7 @@ body {
 }
 
 .hadith-arabic {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.48rem !important;
   font-weight: 700 !important;
   color: #FFD700 !important;
@@ -2008,7 +2061,7 @@ body {
 }
 
 .arabic-amiri-white {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.55rem !important;
   font-weight: 700 !important;
   color: #FFFFFF !important;
@@ -2061,7 +2114,7 @@ body {
 }
 
 .poetry-arabic {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.42rem !important;
   font-weight: 700 !important;
   color: #FBBF24 !important;
@@ -2094,7 +2147,7 @@ body {
 }
 
 .quran-arabic {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.58rem !important;
   font-weight: 700 !important;
   color: #FFFFFF !important;
@@ -3303,7 +3356,7 @@ body {
 }
 
 .yusuf-quote-ar {
-  font-family: 'Amiri', 'Almarai', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.25rem;
   font-weight: 700;
   color: #FBBF24;
