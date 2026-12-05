@@ -1417,6 +1417,56 @@ body {
   border-color: var(--gold-light);
 }
 
+.quote-action-btn.speaking {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--gold-light);
+  border-color: var(--gold-primary);
+}
+
+.quote-card.is-speaking {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25), var(--shadow-card);
+}
+
+.ar-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.ar-voice-bar select {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.voice-playlist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.quote-audio-status {
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
 /* Modals */
 .modal-backdrop {
   position: fixed;

@@ -174,7 +174,8 @@ var RISALAH_DATA = [
       "Para pendakwah zaman moden kini membentuk barisan terlatih yang berilmu dan bersenjata strategik, mencipta wasilah penyebaran terbaik serta meneroka laluan paling mudah, pantas, dan tepat ke lubuk hati manusia.",
       "Perumpamaan umat dalam sihat dan sakitnya persis seorang insan: apabila diserang penyakit yang melemahkannya, ia memerlukan seorang tabib mahir yang menetapkan ubat pahit dan pantang ketat sehingga Allah mengizinkan kesembuhan serta kebangkitan semula.",
       "Undang-undang ciptaan manusia yang mandul tidak mampu mencegah penjenayah, tidak dapat mendidik penceroboh, dan tidak akan pernah menggantikan walau sehari pun keagungan syariat samawi yang diturunkan oleh Pencipta makhluk dan Pemilik kerajaan alam.",
-      "Penyakit kejiwaan paling dahsyat yang melumpuhkan umat ialah keputusasaan yang membunuh (ya’sun qātil), kelesuan mematikan, sifat bacul, kelelakian lembik, serta kebakhilan yang mengeluarkan umat daripada saf mujahidin ke saf orang-orang yang leka bermain."
+      "Penyakit kejiwaan paling dahsyat yang melumpuhkan umat ialah keputusasaan yang membunuh (ya’sun qātil), kelesuan mematikan, sifat bacul, kelelakian lembik, serta kebakhilan yang mengeluarkan umat daripada saf mujahidin ke saf orang-orang yang leka bermain.",
+      "Belenggu tidak akan kekal selama-lamanya kerana masa sentiasa berputar dan bertukar; dalam sekelip mata Allah mampu mengubah sesuatu keadaan kepada keadaan yang lain — selepas kebingungan ada petunjuk hidayah, selepas kekacauan ada ketenteraman, dan bagi Allahlah segala urusan sebelum dan selepasnya."
     ],
     "summary": [
       {
@@ -549,6 +550,13 @@ var RISALAH_DATA = [
         "fasal": "Fasal 18: Gejala Penyakit Umat Timur (الأعراض)",
         "ar_snippet": "أَخْطَرُ أَمْرَاضِ النُّفُوسِ اليَأْسُ القَاتِلُ، وَالكَسَلُ المُمِيتُ، وَالجُبْنُ الفَاضِحُ، وَالخُنُوثَةُ الفَاشِيَةُ، وَالشُّحُّ الَّذِي يُخْرِجُ الأُمَّةَ مِنْ صَفِّ المُجَاهِدِينَ.",
         "quote": "Penyakit kejiwaan paling dahsyat yang melumpuhkan umat ialah keputusasaan yang membunuh (ya’sun qātil), kelesuan mematikan, sifat bacul, kelelakian lembik, serta kebakhilan yang mengeluarkan umat daripada saf mujahidin ke saf orang-orang yang leka bermain."
+      },
+      {
+        "id": "daw_q_36",
+        "theme": "Hidayah dan Ketenteraman Selepas Kebingungan",
+        "fasal": "Fasal 19: Optimisme Harapan (أمل وشعور)",
+        "ar_snippet": "لَنْ يَدُومَ الْقَيْدُ، فَالْأَيَّامُ دُوَلٌ، وَمَا بَيْنَ طَرْفَةِ عَيْنٍ وَانْتِبَاهَتِهَا يُغَيِّرُ اللَّهُ مِنْ حَالٍ إِلَى حَالٍ؛ فَبَعْدَ الْحَيْرَةِ هُدًى، وَبَعْدَ الِاضْطِرَابِ اسْتِقْرَارٌ، وَلِلَّهِ الْأَمْرُ مِنْ قَبْلُ وَمِنْ بَعْدُ.",
+        "quote": "Belenggu tidak akan kekal selama-lamanya kerana masa sentiasa berputar dan bertukar; dalam sekelip mata Allah mampu mengubah sesuatu keadaan kepada keadaan yang lain — selepas kebingungan ada petunjuk hidayah, selepas kekacauan ada ketenteraman, dan bagi Allahlah segala urusan sebelum dan selepasnya."
       }
     ]
   },
