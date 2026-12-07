@@ -135,7 +135,45 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize App
   initApp();
 
+  let allowProgrammaticCopy = false;
+
+  function enableCopyProtection() {
+    const isEditableTarget = (target) =>
+      target instanceof Element &&
+      Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+
+    const protectedMsg = 'ℹ️ Kandungan dilindungi. Sila baca secara terus dalam aplikasi 📖';
+
+    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (allowProgrammaticCopy || isEditableTarget(e.target)) return;
+        e.preventDefault();
+        if (evt === 'copy' || evt === 'cut' || evt === 'contextmenu') {
+          showToast(protectedMsg);
+        }
+      });
+    });
+
+    document.addEventListener('selectstart', (e) => {
+      if (allowProgrammaticCopy || isEditableTarget(e.target)) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = String(e.key || '').toLowerCase();
+      if (['c', 'x', 'a', 's', 'u'].includes(key)) {
+        if ((key === 'c' || key === 'x' || key === 'a') && isEditableTarget(e.target)) {
+          return;
+        }
+        e.preventDefault();
+        showToast(protectedMsg);
+      }
+    });
+  }
+
   function initApp() {
+    enableCopyProtection();
     applyTheme(state.theme);
     applyFontSize(state.fontSize);
     renderCurrentRisalah();
@@ -218,11 +256,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
+    allowProgrammaticCopy = true;
     try {
       document.execCommand('copy');
       showToast(successMessage);
     } catch (e) {
       showToast('Gagal menyalin teks ke papan keratan');
+    } finally {
+      allowProgrammaticCopy = false;
     }
     document.body.removeChild(ta);
   }
