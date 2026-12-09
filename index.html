@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=121_nav_home">
 </head>
 <body>
   <!-- Reading Progress Bar -->
@@ -259,6 +259,9 @@
               <span class="pager-target" id="prevChapterTitle">--</span>
             </div>
           </button>
+          <button type="button" id="footerHomeBtn" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">
+            <span class="pager-target">🏠 Home</span>
+          </button>
           <button id="nextChapterBtn" class="pager-btn next-btn">
             <div class="pager-text text-right">
               <span class="pager-label">Seterusnya</span>
@@ -280,6 +283,9 @@
         </div>
         <div class="summary-grid" id="summaryGrid">
           <!-- Injected by JS -->
+        </div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
         </div>
       </section>
 
@@ -303,6 +309,9 @@
         <div class="ar-voice-bar" id="quotesVoiceBar"></div>
         <div class="quotes-grid" id="quotesGrid">
           <!-- Injected by JS -->
+        </div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
         </div>
       </section>
 
@@ -429,6 +438,9 @@
               </tbody>
             </table>
           </div>
+        </div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
         </div>
       </section>
 
@@ -568,5 +580,6 @@
   <!-- Scripts -->
   <script src="data/risalah_data.js"></script>
   <script src="js/app.js"></script>
+  <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>

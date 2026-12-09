@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v120';
+const CACHE_NAME = 'risalah-kami-v122-baqarah';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
@@ -26,7 +26,8 @@ const ASSETS_TO_CACHE = [
   './docs/04_Risalah_Muhimmatuna.docx',
   './docs/04_Risalah_Muhimmatuna.md',
   './docs/05_Sumbangan_Risalah_Kami_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.docx',
-  './docs/05_Sumbangan_Risalah_Kami_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.md'
+  './docs/05_Sumbangan_Risalah_Kami_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.md',
+  './js/baqarah-player.js?v=1',
 ];
 
 // Buang flag redirected dengan selamat (elak status < 200 seperti opaqueredirect)
@@ -80,6 +81,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   if (event.request.method !== 'GET') return;
 
   // 1. Permintaan navigasi halaman (/ atau /index.html):

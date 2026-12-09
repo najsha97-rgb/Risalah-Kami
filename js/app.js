@@ -172,11 +172,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function getStickyOffsetPx() {
+    let bottom = 72;
+    const hdr = document.querySelector('.app-header');
+    if (hdr) {
+      const style = getComputedStyle(hdr);
+      if (style.position === 'sticky' || style.position === 'fixed') {
+        bottom = Math.max(bottom, hdr.getBoundingClientRect().bottom);
+      }
+    }
+    const rnav = document.querySelector('.risalah-nav');
+    if (rnav) {
+      const style = getComputedStyle(rnav);
+      if (style.position === 'sticky' || style.position === 'fixed') {
+        bottom = Math.max(bottom, rnav.getBoundingClientRect().bottom);
+      }
+    }
+    return bottom;
+  }
+
+  function scrollToSubheadingBanner() {
+    requestAnimationFrame(() => {
+      const bannerElem = document.querySelector('.subheading-banner');
+      if (bannerElem) {
+        const y = bannerElem.getBoundingClientRect().top + window.scrollY;
+        smartScrollToY(y - getStickyOffsetPx() - 12);
+      } else {
+        smartScrollToY(0);
+      }
+    });
+  }
+
+  function goHomeToFrontpage() {
+    stopArabicSpeech();
+    closeSidebar();
+    switchViewMode('full', { scrollToTop: true, skipScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function initApp() {
     enableCopyProtection();
     applyTheme(state.theme);
     applyFontSize(state.fontSize);
-    renderCurrentRisalah();
+    renderCurrentRisalah({ skipScroll: true });
     setupEventListeners();
     registerServiceWorker();
   }
@@ -331,7 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Render Whole Risalah Context
-  function renderCurrentRisalah() {
+  function renderCurrentRisalah(opts = {}) {
     stopArabicSpeech();
     const risalah = getCurrentRisalah();
     const rIdx = RISALAH_DATA.findIndex(r => r.id === state.currentRisalahId) + 1;
@@ -361,10 +405,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSidebarChapters(risalah);
 
     // 4. Render Active View Secara Eksklusif
-    switchViewMode(state.currentViewMode || 'full');
-
-    // Scroll smoothly to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    switchViewMode(state.currentViewMode || 'full', {
+      skipScroll: Boolean(opts && opts.skipScroll),
+      scrollToTop: !(opts && opts.skipScroll)
+    });
   }
 
   // Format teks Arab dalam tajuk fasal: bawa turun simbol kurungan '(' bersama teks ke bawah agar tidak terputus
@@ -415,8 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('risalah_active_section_idx', idx);
         const secItem = risalah.sections[idx];
         if (secItem) window.location.hash = secItem.id;
-        switchViewMode('full');
-        renderActiveSection();
+        switchViewMode('full', { scrollTarget: 'banner' });
         closeSidebar();
       });
       chapterList.appendChild(li);
@@ -428,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Render Active Section Content
-  function renderActiveSection() {
+  function renderActiveSection(opts = {}) {
     const risalah = getCurrentRisalah();
     const sec = risalah.sections[state.currentSectionIndex];
     if (!sec) return;
@@ -483,10 +526,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Pager controls
     updatePager(risalah);
 
-    // Scroll to section banner
-    const bannerElem = document.querySelector('.subheading-banner');
-    if (bannerElem && window.scrollY > 200) {
-      bannerElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll to section banner when navigating sections
+    if (opts && opts.scrollToBanner) {
+      scrollToSubheadingBanner();
     }
   }
 
@@ -1010,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Switch View Mode (Full, Summary, Quotes, Ummah_PBI)
-  function switchViewMode(mode) {
+  function switchViewMode(mode, opts = {}) {
     if (mode !== 'quotes') stopArabicSpeech();
     state.currentViewMode = mode;
     headerTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
@@ -1036,17 +1078,23 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 120);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (!opts.skipScroll) {
+        smartScrollToY(0);
       }
     }
     if (mode === 'quotes') {
       renderQuotes(risalah);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!opts.skipScroll) smartScrollToY(0);
     }
     if (mode === 'full') {
-      renderActiveSection();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const wantBanner = opts && opts.scrollTarget === 'banner';
+      renderActiveSection({ scrollToBanner: wantBanner });
+      if (!wantBanner && !opts.skipScroll) {
+        smartScrollToY(0);
+      }
+    }
+    if (mode === 'ummah_pbi' && !opts.skipScroll) {
+      smartScrollToY(0);
     }
   }
 
@@ -1151,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('risalah_active_section_idx', state.currentSectionIndex);
         const secItem = getCurrentRisalah().sections[state.currentSectionIndex];
         if (secItem) window.location.hash = secItem.id;
-        renderActiveSection();
+        renderActiveSection({ scrollToBanner: true });
       }
     });
 
@@ -1162,9 +1210,24 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('risalah_active_section_idx', state.currentSectionIndex);
         const secItem = risalah.sections[state.currentSectionIndex];
         if (secItem) window.location.hash = secItem.id;
-        renderActiveSection();
+        renderActiveSection({ scrollToBanner: true });
       }
     });
+
+    document.querySelectorAll('.js-home-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        goHomeToFrontpage();
+      });
+    });
+    const brandHomeEl = document.getElementById('brandHomeBtn');
+    if (brandHomeEl) {
+      brandHomeEl.style.cursor = 'pointer';
+      brandHomeEl.addEventListener('click', (e) => {
+        if (sidebarToggle && (e.target === sidebarToggle || sidebarToggle.contains(e.target))) return;
+        goHomeToFrontpage();
+      });
+    }
 
     // Theme Switcher
 
@@ -1247,9 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
           switchViewMode('full');
           renderCurrentRisalah();
         } else {
-          switchViewMode('full');
-          const bannerElem = document.querySelector('.subheading-banner');
-          if (bannerElem) bannerElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          switchViewMode('full', { scrollTarget: 'banner' });
         }
       });
     }
