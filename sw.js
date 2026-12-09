@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v123-bilingual';
+const CACHE_NAME = 'risalah-kami-v124-clean';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
