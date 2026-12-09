@@ -698,7 +698,7 @@ body {
 }
 
 [data-theme="light"] .chapter-item .title-sub-wrap {
-  color: #64748B;
+  color: #334155;
 }
 
 /* Memastikan kurungan pembuka dan penutup tidak terasing atau tergantung dan bebas wrap */
@@ -6750,7 +6750,7 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 [data-theme="light"] .title-sub-wrap {
-  color: #47685B;
+  color: #334155;
 }
 
 /* 3. Hero, PBI Hero, Meta Pills & Subheading Banner */
