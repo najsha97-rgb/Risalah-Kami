@@ -42,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     currentRisalahId: initialRisalah,
     currentSectionIndex: initialSecIdx,
     currentViewMode: 'full', // 'full', 'summary', 'quotes'
+    langMode: localStorage.getItem('risalah_lang_mode') || 'bilingual', // 'bilingual', 'melayu', 'arab'
+    showTasykil: localStorage.getItem('risalah_show_tasykil') !== '0',
     quoteFontMode: localStorage.getItem('risalah_quote_font_mode') || 'amiri', // 'amiri' (default), 'compare', 'almarai'
     fontSize: parseFloat(localStorage.getItem('risalah_reader_font_size')) || 1.06,
     theme: localStorage.getItem('risalah_reader_theme') || 'dark',
@@ -132,8 +134,75 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextChapterTitle = document.getElementById('nextChapterTitle');
   const toast = document.getElementById('toast');
 
+  function stripRisalahTasykil(str) {
+    return String(str || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  }
+
+  function escRisalahHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function fmtRisalahAr(str) {
+    const clean = state.showTasykil ? String(str || '') : stripRisalahTasykil(str);
+    return escRisalahHtml(clean);
+  }
+
+  function normalizeArForSearch(str) {
+    return stripRisalahTasykil(str)
+      .replace(/\u0640/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .toLowerCase();
+  }
+
+  function applyRisalahLangUi() {
+    const langBar = document.getElementById('risalahLangBar');
+    if (langBar) {
+      langBar.style.display = (state.currentViewMode === 'full') ? 'flex' : 'none';
+    }
+    const group = document.getElementById('risalahLangGroup');
+    if (group) {
+      group.querySelectorAll('.lang-mode-btn').forEach(btn => {
+        const isActive = btn.dataset.lang === state.langMode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+    const tBtn = document.getElementById('tasykilToggleBtn');
+    if (tBtn) {
+      tBtn.style.display = (state.langMode === 'melayu') ? 'none' : 'inline-flex';
+      tBtn.classList.toggle('active', state.showTasykil);
+      tBtn.setAttribute('aria-pressed', state.showTasykil ? 'true' : 'false');
+      tBtn.textContent = state.showTasykil ? 'Tasykil: HIDUP' : 'Tasykil: PADAM';
+    }
+  }
+
+  window.setRisalahLangMode = function(mode) {
+    if (!['bilingual', 'melayu', 'arab'].includes(mode)) return;
+    state.langMode = mode;
+    localStorage.setItem('risalah_lang_mode', mode);
+    applyRisalahLangUi();
+    if (state.currentViewMode === 'full') {
+      renderActiveSection({ scrollToBanner: false });
+    }
+  };
+
+  window.toggleRisalahTasykil = function() {
+    state.showTasykil = !state.showTasykil;
+    localStorage.setItem('risalah_show_tasykil', state.showTasykil ? '1' : '0');
+    applyRisalahLangUi();
+    if (state.currentViewMode === 'full') {
+      renderActiveSection({ scrollToBanner: false });
+    }
+  };
+
   // Initialize App
   initApp();
+  applyRisalahLangUi();
 
   let allowProgrammaticCopy = false;
 
@@ -495,11 +564,14 @@ document.addEventListener('DOMContentLoaded', () => {
       .trim();
     activeSectionHeading.textContent = cleanHeading || sec.title;
 
-    // Render HTML Content
-    activeChapterContent.innerHTML = sec.html;
+    // Render HTML Content (Dwibahasa Selari M/A · BM · BA)
+    activeChapterContent.innerHTML = '';
+    const msCol = document.createElement('div');
+    msCol.className = 'risalah-col-ms';
+    msCol.innerHTML = sec.html;
 
     // Safety pass: Pastikan sebarang teks Arab dalam tajuk (h1-h6) atau kurungan berformat Almarai Gold
-    activeChapterContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p').forEach(el => {
+    msCol.querySelectorAll('h1, h2, h3, h4, h5, h6, p').forEach(el => {
       if (/[\u0600-\u06FF]/.test(el.innerHTML)) {
         // Jika el adalah heading dan belum ada pembungkus arabic-inline-almarai
         if (/^h[1-6]$/i.test(el.tagName) && !el.querySelector('.arabic-inline-almarai')) {
@@ -507,6 +579,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
+
+    const hasAr = Array.isArray(sec.arabic_paragraphs) && sec.arabic_paragraphs.length > 0;
+    if (hasAr && state.langMode !== 'melayu') {
+      const arCol = document.createElement('div');
+      arCol.className = 'risalah-col-ar';
+      arCol.setAttribute('dir', 'rtl');
+      arCol.setAttribute('lang', 'ar');
+      arCol.innerHTML = '<div class="risalah-ar-head">النص العربي الأصلي</div>' +
+        sec.arabic_paragraphs.map((p, idx) =>
+          `<p class="risalah-ar-para${idx === 0 ? ' is-ar-lead' : ''}">${fmtRisalahAr(p)}</p>`
+        ).join('');
+
+      if (state.langMode === 'arab') {
+        activeChapterContent.appendChild(arCol);
+      } else {
+        const biGrid = document.createElement('div');
+        biGrid.className = 'risalah-bi-grid';
+        biGrid.appendChild(msCol);
+        biGrid.appendChild(arCol);
+        activeChapterContent.appendChild(biGrid);
+      }
+    } else {
+      activeChapterContent.appendChild(msCol);
+    }
+    applyRisalahLangUi();
 
     // Highlight in sidebar & update Last Read marker
     saveLastRead(risalah, state.currentSectionIndex);
@@ -1055,6 +1152,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function switchViewMode(mode, opts = {}) {
     if (mode !== 'quotes') stopArabicSpeech();
     state.currentViewMode = mode;
+    applyRisalahLangUi();
     headerTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
 
     fullTextView.classList.toggle('active', mode === 'full');
@@ -1394,6 +1492,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const matches = [];
+    const rawQ = e.target.value.trim();
+    const isArQuery = /[\u0600-\u06FF]/.test(rawQ);
+    const qArNorm = normalizeArForSearch(rawQ);
+
     RISALAH_DATA.forEach(r => {
       r.sections.forEach((sec, sIdx) => {
         const plainText = sec.html.replace(/<[^>]+>/g, ' ');
@@ -1405,7 +1507,8 @@ document.addEventListener('DOMContentLoaded', () => {
           if (start > 0) snippet = '...' + snippet;
           if (end < plainText.length) snippet = snippet + '...';
 
-          const regex = new RegExp(`(${q})`, 'gi');
+          const safeQ = rawQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(${safeQ})`, 'gi');
           const highlightedSnippet = snippet.replace(regex, '<mark style="background:#F59E0B;color:#000;border-radius:2px;padding:0 2px;">$1</mark>');
 
           matches.push({
@@ -1415,6 +1518,20 @@ document.addEventListener('DOMContentLoaded', () => {
             sectionTitle: sec.title,
             snippet: highlightedSnippet
           });
+          return;
+        }
+        if (isArQuery && qArNorm && Array.isArray(sec.arabic_paragraphs)) {
+          const arPara = sec.arabic_paragraphs.find(p => normalizeArForSearch(p).includes(qArNorm));
+          if (arPara) {
+            const clipped = arPara.length > 130 ? arPara.slice(0, 130) + '...' : arPara;
+            matches.push({
+              risalahId: r.id,
+              risalahTitle: r.title,
+              sectionIndex: sIdx,
+              sectionTitle: sec.title,
+              snippet: `<span dir="rtl" style="display:block;font-family:'Almarai',serif;">${escRisalahHtml(clipped)}</span>`
+            });
+          }
         }
       });
     });
