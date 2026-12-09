@@ -3,13 +3,14 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v126-richcontrast';
+const CACHE_NAME = 'risalah-kami-v127-quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css',
-  './js/app.js',
-  './data/risalah_data.js',
+  './css/style.css?v=127_quiz5jenis',
+  './js/app.js?v=127_quiz5jenis',
+  './data/risalah_data.js?v=124_clean',
   './data/risalah_data.json',
+  './data/risalah_quiz.js?v=127_quiz5jenis',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',

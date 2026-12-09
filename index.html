@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css?v=126_richcontrast">
+  <link rel="stylesheet" href="css/style.css?v=127_quiz5jenis">
 </head>
 <body>
   <!-- Reading Progress Bar -->
@@ -74,6 +74,9 @@
           </button>
           <button class="header-tab-btn tab-ummah-pbi" data-mode="ummah_pbi" id="ummahPbiTabBtn">
             <i class="fas fa-globe-asia text-cyan"></i> <span>Ummah & PBI</span>
+          </button>
+          <button class="header-tab-btn" data-mode="quiz" id="quizTabBtn">
+            <i class="fas fa-circle-check text-emerald"></i> <span>Kuiz (56)</span>
           </button>
         </div>
 
@@ -249,6 +252,9 @@
         <article class="chapter-card" id="activeChapterContent">
           <!-- Dynamic Formatted Quran Verse Cards & Paragraphs Injected Here -->
         </article>
+
+        <!-- End-of-Fasal / End-of-Risalah Quiz -->
+        <div id="readerEndQuiz"></div>
 
         <!-- Chapter Nav Pager -->
         <nav class="chapter-nav-pager">
@@ -444,6 +450,28 @@
         </div>
       </section>
 
+      <!-- View Container 5: Kuiz Pengukuhan 5 Jenis -->
+      <section id="quizView" class="view-panel">
+        <div class="section-intro-card">
+          <div class="intro-icon"><i class="fas fa-circle-check text-emerald"></i></div>
+          <div class="intro-text">
+            <h3>Kuiz Pengukuhan Tetralogi Risalah Kami (56 Soalan · 5 Jenis)</h3>
+            <p>Merangkumi MCQ Tunggal, MCQ Multi Jawapan, Padanan A–B, Pilihan Betul/Salah &amp; Isi Tempat Kosong.</p>
+          </div>
+          <div class="fq-head-actions">
+            <span id="quizScorePill" class="fq-score-pill">Keseluruhan: 0 / 56 (0%)</span>
+            <button type="button" class="fq-btn is-locked" id="btnQuizSchemaToggle" aria-disabled="true">🔒 Skema Jawapan</button>
+          </div>
+        </div>
+        <div id="quizDashboard" class="fq-dash"></div>
+        <div id="quizActiveMeta" class="fq-active-meta"></div>
+        <div id="quizSchemaBox" hidden></div>
+        <div id="quizContainer" class="fq-list"></div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+        </div>
+      </section>
+
       <footer class="pwa-credit-footer" style="margin-top:2rem;padding:0.95rem 1.25rem;border:1px solid var(--border-card);text-align:center;font-size:0.84rem;color:var(--text-muted);background:color-mix(in srgb,var(--bg-card) 85%,transparent);border-radius:12px;backdrop-filter:blur(8px);">
         ✍️ Suntingan dan susunan web-WPA oleh: <strong style="color:var(--text-gold);">@Nagieb.SY</strong>
       </footer>
@@ -574,12 +602,26 @@
     </div>
   </div>
 
+  <!-- Quiz Lock Modal -->
+  <div id="quizLockModal" class="modal-backdrop">
+    <div class="modal-card summary-modal-card">
+      <div class="modal-header">
+        <div class="summary-modal-badge">🔒 SKEMA JAWAPAN DIKUNCI</div>
+        <button type="button" class="modal-close-btn" id="closeQuizLockModal" aria-label="Tutup">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body summary-modal-body" id="quizLockModalBody"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast">Notifikasi</div>
 
   <!-- Scripts -->
   <script src="data/risalah_data.js?v=124_clean"></script>
-  <script src="js/app.js?v=124_clean"></script>
+  <script src="data/risalah_quiz.js?v=127_quiz5jenis"></script>
+  <script src="js/app.js?v=127_quiz5jenis"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
