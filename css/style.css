@@ -8,42 +8,42 @@
 
 :root {
   /* Dark Theme (Default) — Al-Raqaiq Deep Midnight Emerald */
-  --bg-app: #061712;
-  --bg-sidebar: #09201A;
-  --bg-card: rgba(14, 32, 26, 0.84);
-  --bg-card-hover: rgba(20, 46, 36, 0.94);
-  --bg-header: rgba(6, 23, 18, 0.94);
-  --bg-input: #0E241E;
+  --bg-app: #030e0a;
+  --bg-sidebar: #051610;
+  --bg-card: rgba(7, 24, 18, 0.95);
+  --bg-card-hover: rgba(12, 36, 28, 0.98);
+  --bg-header: rgba(4, 18, 13, 0.97);
+  --bg-input: #0a221a;
 
-  --border-subtle: rgba(56, 189, 248, 0.22);
-  --border-card: rgba(56, 189, 248, 0.12);
-  --border-glow: rgba(16, 185, 129, 0.35);
+  --border-subtle: rgba(56, 189, 248, 0.26);
+  --border-card: rgba(56, 189, 248, 0.16);
+  --border-glow: rgba(16, 185, 129, 0.38);
 
   /* Brand Accents — Al-Raqaiq Emerald, Radiant Gold & Soft Rose Pink */
   --gold-primary: #F59E0B;
-  --gold-light: #FDE047;
-  --gold-amiri: #FFD700;
+  --gold-light: #FEF08A;
+  --gold-amiri: #FEF08A;
   --gold-dark: #B45309;
   --gold-glow: rgba(245, 158, 11, 0.35);
 
   --emerald-primary: #10B981;
-  --emerald-light: #34D399;
-  --emerald-dark: #064E3B;
+  --emerald-light: #6EE7B7;
+  --emerald-dark: #022C22;
   --emerald-glow: rgba(16, 185, 129, 0.4);
 
-  --pink-soft: #F43F5E;
-  --pink-light: #FB7185;
-  --pink-dark: #BE123C;
+  --pink-soft: #FDA4AF;
+  --pink-light: #FBCFE8;
+  --pink-dark: #9F1239;
   --pink-glow: rgba(244, 63, 94, 0.28);
 
   --cyan-primary: #38BDF8;
   --cyan-glow: rgba(56, 189, 248, 0.25);
 
-  /* Typography */
-  --text-main: #F0FDF4;
-  --text-secondary: #CBD5E1;
-  --text-muted: #84A396;
-  --text-gold: #FDE047;
+  /* Typography - High-Contrast Crisp Dark Mode */
+  --text-main: #FFFFFF;
+  --text-secondary: #ECFDF5;
+  --text-muted: #D1FAE5;
+  --text-gold: #FEF08A;
 
   --font-sans: 'Plus Jakarta Sans', 'Almarai', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-outfit: 'Outfit', 'Almarai', sans-serif;
@@ -76,18 +76,18 @@
   --border-subtle: rgba(5, 150, 105, 0.28);
   --border-card: rgba(6, 35, 25, 0.1);
 
-  --gold-primary: #D97706;
-  --gold-light: #92400E;
-  --gold-amiri: #78350F;
-  --emerald-light: #047857;
-  --pink-soft: #BE123C;
-  --pink-light: #BE123C;
-  --cyan-primary: #0369A1;
+  --gold-primary: #78350F;
+  --gold-light: #4A1C04;
+  --gold-amiri: #3F1803;
+  --emerald-light: #022C22;
+  --pink-soft: #881337;
+  --pink-light: #881337;
+  --cyan-primary: #062854;
 
-  --text-main: #062319;
-  --text-secondary: #1E3A2F;
-  --text-muted: #47685B;
-  --text-gold: #92400E;
+  --text-main: #02140D;
+  --text-secondary: #042419;
+  --text-muted: #0A3324;
+  --text-gold: #4A1C04;
 
   --shadow-card: 0 6px 20px rgba(6, 35, 25, 0.07);
   --shadow-glow: 0 0 20px rgba(5, 150, 105, 0.12);
@@ -401,7 +401,7 @@ body {
 }
 
 .risalah-tab.active {
-  background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-primary) 100%);
+  background: linear-gradient(135deg, #022C22 0%, #064E3B 100%);
   color: #FFFFFF;
   border-color: var(--emerald-light);
   box-shadow: 0 4px 14px var(--emerald-glow);
@@ -590,7 +590,7 @@ body {
 }
 
 .badge-pink {
-  background: var(--pink-soft);
+  background: #9F1239;
   color: #FFFFFF;
 }
 
@@ -6605,46 +6605,46 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 [data-theme="light"] .brand-text .ar-badge {
-  color: #92400E !important;
-  -webkit-text-fill-color: #92400E !important;
+  color: #4A1C04 !important;
+  -webkit-text-fill-color: #4A1C04 !important;
   text-shadow: none;
 }
 
 [data-theme="light"] .header-tool-btn {
   background: linear-gradient(135deg, #FEF3C7 0%, #ECFDF5 100%);
-  border-color: rgba(5, 150, 105, 0.35);
-  color: #064E3B;
+  border-color: rgba(2, 44, 34, 0.45);
+  color: #022C22;
 }
 
 [data-theme="light"] .header-tool-btn:hover {
-  background: linear-gradient(135deg, #B45309, #92400E);
+  background: linear-gradient(135deg, #4A1C04, #78350F);
   color: #FFFFFF;
-  border-color: #92400E;
+  border-color: #4A1C04;
 }
 
 [data-theme="light"] .header-mode-tabs {
   background: #E6EFEA;
-  border-color: rgba(5, 150, 105, 0.25);
+  border-color: rgba(2, 44, 34, 0.28);
 }
 
 [data-theme="light"] .header-tab-btn {
-  color: #1E3A2F;
+  color: #042419;
 }
 
 [data-theme="light"] .header-tab-btn:hover {
-  color: #062319;
-  background: rgba(255, 255, 255, 0.78);
+  color: #02140D;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="light"] .header-tab-btn.active {
   background: linear-gradient(135deg, #F59E0B, #D97706);
-  color: #062319;
+  color: #020806;
 }
 
 [data-theme="light"] .header-tab-btn.tab-ummah-pbi {
   background: #E0F2FE;
-  border-color: rgba(2, 132, 199, 0.35);
-  color: #0369A1;
+  border-color: rgba(6, 40, 84, 0.45);
+  color: #062854;
 }
 
 [data-theme="light"] .risalah-tab {
@@ -6663,9 +6663,9 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 [data-theme="light"] .risalah-tab.active {
-  background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+  background: linear-gradient(135deg, #022C22 0%, #044736 100%);
   color: #FFFFFF;
-  border-color: #047857;
+  border-color: #022C22;
 }
 
 [data-theme="light"] .risalah-tab.active .tab-badge {
@@ -6707,26 +6707,26 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 [data-theme="light"] .feat-card .feat-desc {
-  color: #334155;
+  color: #091D36;
 }
 
 [data-theme="light"] .badge-gold {
-  background: #F59E0B;
-  color: #062319;
+  background: #4A1C04;
+  color: #FEF3C7;
 }
 
 [data-theme="light"] .badge-pink {
-  background: #BE123C;
+  background: #881337;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .badge-cyan {
-  background: #0369A1;
+  background: #062854;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .badge-emerald {
-  background: #065F46;
+  background: #022C22;
   color: #ECFDF5;
 }
 
@@ -6736,7 +6736,7 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 [data-theme="light"] .sidebar-section-title span {
-  color: #BE123C;
+  color: #7F1D1D;
 }
 
 [data-theme="light"] .sidebar-section-title h4 {
@@ -6768,81 +6768,81 @@ input, textarea, select, [contenteditable="true"] {
 
 [data-theme="light"] .hero-pill-badge {
   background: #E0F2FE;
-  border-color: rgba(2, 132, 199, 0.35);
-  color: #0369A1;
+  border-color: rgba(6, 40, 84, 0.45);
+  color: #062854;
 }
 
 [data-theme="light"] .hero-main-title {
-  color: #062319;
+  color: #02140D;
 }
 
 [data-theme="light"] .hero-ar-title {
-  color: #92400E !important;
+  color: #4A1C04 !important;
   text-shadow: none;
 }
 
 [data-theme="light"] .hero-tagline {
-  color: #1E3A2F;
+  color: #042419;
 }
 
 [data-theme="light"] .meta-pill {
   background: #FFFFFF;
-  border-color: rgba(6, 35, 25, 0.14);
-  color: #1E3A2F;
+  border-color: rgba(2, 20, 13, 0.22);
+  color: #042419;
 }
 
 [data-theme="light"] .meta-pill.status-offline {
-  background: #ECFDF5;
-  border-color: rgba(5, 150, 105, 0.4);
-  color: #065F46;
+  background: #D1FAE5;
+  border-color: rgba(2, 44, 34, 0.45);
+  color: #022C22;
 }
 
 [data-theme="light"] .text-green {
-  color: #047857;
+  color: #022C22;
 }
 
 [data-theme="light"] .subheading-banner {
   background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);
-  border-color: rgba(5, 150, 105, 0.28);
-  border-left-color: #059669;
+  border-color: rgba(2, 44, 34, 0.35);
+  border-left-color: #022C22;
   box-shadow: var(--shadow-card);
 }
 
 [data-theme="light"] .banner-tag {
-  color: #BE123C;
+  color: #881337;
 }
 
 [data-theme="light"] .banner-arabic-gold {
-  color: #92400E !important;
+  color: #4A1C04 !important;
   text-shadow: none;
 }
 
 [data-theme="light"] .banner-title {
-  color: #062319;
+  color: #02140D;
 }
 
 [data-theme="light"] .banner-reading-time {
-  color: #0369A1;
+  color: #062854;
   background: #E0F2FE;
-  border-color: rgba(2, 132, 199, 0.35);
+  border-color: rgba(6, 40, 84, 0.45);
 }
 
 [data-theme="light"] .btn-banner-tool {
-  color: #0369A1;
+  color: #062854;
   background: #E0F2FE;
-  border-color: rgba(2, 132, 199, 0.4);
+  border-color: rgba(6, 40, 84, 0.45);
 }
 
 [data-theme="light"] .btn-banner-tool:hover {
-  background: #0284C7;
+  background: #062854;
   color: #FFFFFF;
-  border-color: #0369A1;
+  border-color: #062854;
 }
 
 [data-theme="light"] .btn-quick-summary {
-  color: #92400E;
+  color: #4A1C04;
   background: #FEF3C7;
-  border-color: rgba(180, 83, 9, 0.45);
+  border-color: rgba(120, 53, 15, 0.55);
 }
 
 [data-theme="light"] .btn-quick-summary i {
@@ -6875,7 +6875,7 @@ input, textarea, select, [contenteditable="true"] {
 [data-theme="light"] .arabic-inline-almarai,
 [data-theme="light"] .title-sub-wrap .arabic-inline-almarai,
 [data-theme="light"] .chapter-item .arabic-inline-almarai {
-  color: #92400E !important;
+  color: #4A1C04 !important;
   text-shadow: none !important;
 }
 
@@ -7633,8 +7633,28 @@ body::before {
   -webkit-backdrop-filter: blur(10px);
 }
 [data-theme="light"] .hero-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.84) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 246, 0.95) 100%);
 }
 @media print {
   body::before { display: none !important; }
+}
+[data-theme="light"] .content-body p,
+[data-theme="light"] .content-body li,
+[data-theme="light"] p,
+[data-theme="light"] li {
+  color: #02140D;
+}
+[data-theme="light"] .hero-pill-badge span,
+[data-theme="light"] .pbi-pill {
+  color: #062854 !important;
+}
+[data-theme="light"] #resumeReadingText,
+[data-theme="light"] .infographic-badge,
+[data-theme="light"] .resume-pill,
+[data-theme="light"] .resume-reading-pill {
+  color: #4A1C04 !important;
+}
+:root:not([data-theme="light"]) .content-body p,
+:root:not([data-theme="light"]) .content-body li {
+  color: #FFFFFF;
 }
