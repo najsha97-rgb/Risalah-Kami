@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v127-quiz5jenis';
+const CACHE_NAME = 'risalah-kami-v127-quiz5jenis-v2';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=127_quiz5jenis',
