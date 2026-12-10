@@ -2086,6 +2086,88 @@ document.addEventListener('DOMContentLoaded', () => {
     quizLockModal?.addEventListener('click', (e) => {
       if (e.target === quizLockModal) quizLockModal.classList.remove('open');
     });
+
+    const TRANSLIT_CONSONANTS = [
+      ['ا / أ / إ', '— (awal) / ’', 'Aḥmad, Islām, al-Qur’ān, al-barā’ah'],
+      ['ب', 'b', 'bāb, al-barā’ah, al-Bannā'],
+      ['ت', 't', 'tarbiyah, tawḥīd, tabyīn'],
+      ['ث', 'th', 'thawābit, ḥadīth, ba‘th'],
+      ['ج', 'j', 'jihād, jamā‘ah, al-jāmī‘ah'],
+      ['ح', 'ḥ', 'Ḥasan, raḥmah, Muḥammad, al-Ḥaqq'],
+      ['خ', 'kh', 'khātimah, akhlāq, ikhlāṣ'],
+      ['د', 'd', 'da‘watunā, da‘wah, al-dīn'],
+      ['ذ', 'dh', 'dhikr, badhl, al-‘udhr'],
+      ['ر', 'r', 'risālah, raḥmah, rūḥ'],
+      ['ز', 'z', 'zamān, zakāh, al-mīzān'],
+      ['س', 's', 'islām, salām, siyāsah'],
+      ['ش', 'sy', 'syarī‘ah, syūrā, syu‘ūr'],
+      ['ص', 'ṣ', 'al-muṣāraḥah, ṣabr, ṣafā’'],
+      ['ض', 'ḍ', 'lillāhil-faḍlu, farḍ, ḍiyā’'],
+      ['ط', 'ṭ', 'al-‘āṭifah, ṭā‘ah, al-ṭarīq'],
+      ['ظ', 'ẓ', 'ẓāhir, niẓām, ‘aẓīm'],
+      ['ع', '‘', 'al-‘āṭifah, da‘watunā, al-‘aqīdah'],
+      ['غ', 'gh', 'ghāyah, ghayr, ghurūr'],
+      ['ف', 'f', 'al-faḍlu, fiqh, fikr'],
+      ['ق', 'q', 'al-qalb, al-Qur’ān, ḥaqīqah'],
+      ['ك', 'k', 'kitāb, kalimah, ḥikmah'],
+      ['ل', 'l', 'li-llāh, al-minnah, al-‘adl'],
+      ['م', 'm', 'al-muṣāraḥah, minnah, ummah'],
+      ['ن', 'n', 'da‘watunā, al-nūr, nafs'],
+      ['هـ', 'h', 'himmah, hidāyah, ilāhī'],
+      ['و', 'w', 'waḥdah, waḥy, walā’'],
+      ['ي', 'y', 'al-yaqīn, islāmiyyah, ḥayāh'],
+      ['ة', 'h / t', 'da‘wah (waqaf) · da‘watunā (iḍāfah)'],
+      ['ء', '’', 'al-barā’ah, ‘ulamā’, ṣafā’'],
+    ];
+    const translitModalEl = document.getElementById('translitModal');
+    function openTranslitModal() {
+      const body = document.getElementById('translitModalBody');
+      if (!body || !translitModalEl) return;
+      const half = Math.ceil(TRANSLIT_CONSONANTS.length / 2);
+      const renderRows = (rows) => rows.map(([ar, rumi, ex]) => `
+        <tr>
+          <td class="translit-ar-glyph" dir="rtl" lang="ar">${escHtml(ar)}</td>
+          <td><span class="translit-rumi-code">${escHtml(rumi)}</span></td>
+          <td><em>${escHtml(ex)}</em></td>
+        </tr>
+      `).join('');
+      body.innerHTML = `
+        <div class="translit-intro">
+          <h2>Piawaian Transliterasi Arab–Rumi <em>Risālah Da‘watunā</em></h2>
+          <p>Aplikasi ini menggunakan sistem transliterasi ilmiah <strong>Akademik Nusantara / JAKIM–DBP</strong> (berasaskan jadual Library of Congress dengan penyesuaian konsonan Melayu seperti <strong>sy</strong> bagi <em>ش</em>), agar bacaan istilah dakwah Imam Ḥasan al-Bannā kekal tepat serta seragam.</p>
+        </div>
+        <h3 class="translit-section-title">1. Jadual Padanan Konsonan Arab – Rumi (30 Huruf &amp; Tanda)</h3>
+        <div class="translit-two-col">
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(0, half))}</tbody></table></div>
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(half))}</tbody></table></div>
+        </div>
+        <h3 class="translit-section-title">2. Vokal Pendek, Vokal Panjang (Mad), Diftong &amp; Syaddah</h3>
+        <div class="translit-table-wrap">
+          <table class="translit-table">
+            <thead><tr><th>Kategori</th><th>Tanda / Gabungan</th><th>Padanan Rumi</th><th>Contoh Penggunaan</th></tr></thead>
+            <tbody>
+              <tr><td>Vokal Pendek</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">فَتْحَة · كَسْرَة · ضَمَّة</span></td><td><span class="translit-rumi-code">a · i · u</span></td><td><em>fiqh, ‘ilm, ḥubb</em></td></tr>
+              <tr><td>Vokal Panjang (Mad)</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ا / ى · ي · و</span></td><td><span class="translit-rumi-code">ā · ī · ū</span></td><td><em>al-muṣāraḥah, al-barā’ah, syūrā</em></td></tr>
+              <tr><td>Diftong</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ـَوْ · ـَيْ</span></td><td><span class="translit-rumi-code">aw · ay</span></td><td><em>da‘wah, qawm, ghayr</em></td></tr>
+              <tr><td>Syaddah / Tasydīd</td><td>Huruf berganda</td><td><span class="translit-rumi-code">bb, nn, -iyy / -iyyah</span></td><td><em>al-Bannā, al-minnah, rabbāniyyah</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="translit-section-title">3. Kaedah Penulisan &amp; Penyelarasan Bahasa Melayu</h3>
+        <ul class="translit-rules-list">
+          <li><strong>Kata Sandang (<em>Alif-Lām</em> / الـ):</strong> Ditulis secara seragam dengan <strong>al-</strong> tanpa asimilasi syamsiah demi menjaga akar kata Arab (cth: <em>al-Muṣāraḥah</em>, <em>al-Barā’ah</em>, <em>al-‘Āṭifah</em>).</li>
+          <li><strong>Pembezaan <em>‘Ayn</em> (‘) dan <em>Hamzah</em> (’):</strong> Konsonan <strong>ع</strong> diwakili koma terbalik membuka (<strong>‘</strong>, cth: <em>da‘watunā</em>, <em>al-‘āṭifah</em>), manakala hamzah tengah/akhir <strong>ء</strong> diwakili apostrof menutup (<strong>’</strong>, cth: <em>al-barā’ah</em>, <em>‘ulamā’</em>).</li>
+          <li><strong>Kata Pinjaman DBP vs Istilah Teknikal:</strong> Kata serapan baku DBP dikekalkan selesa dibaca dalam prosa Melayu (<em>al-Quran, hadis, solat, jihad, dakwah, tarbiah</em>), manakala judul, nama tokoh dan istilah khusus Arab menggunakan transliterasi penuh.</li>
+        </ul>
+      `;
+      translitModalEl.classList.add('open');
+    }
+    document.getElementById('openTranslitBtn')?.addEventListener('click', openTranslitModal);
+    document.getElementById('closeTranslitModal')?.addEventListener('click', () => translitModalEl?.classList.remove('open'));
+    document.getElementById('footerCloseTranslitModal')?.addEventListener('click', () => translitModalEl?.classList.remove('open'));
+    translitModalEl?.addEventListener('click', (e) => {
+      if (e.target === translitModalEl) translitModalEl.classList.remove('open');
+    });
     renderQuizTab();
 
     // Shortcuts
@@ -2097,6 +2179,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape') {
         closeSearchModal();
         downloadModal.classList.remove('open');
+        translitModalEl?.classList.remove('open');
         closeSidebar();
       }
     });

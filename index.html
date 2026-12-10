@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css?v=127_quiz5jenis">
+  <link rel="stylesheet" href="css/style.css?v=128_translit">
 </head>
 <body>
   <!-- Reading Progress Bar -->
@@ -59,6 +59,10 @@
         <button id="searchOpenBtn" class="header-tool-btn" aria-label="Cari Kandungan" title="Carian Pantas (Ctrl+K)">
           <i class="fas fa-search"></i>
           <span class="tool-btn-text">Cari</span>
+        </button>
+        <button id="openTranslitBtn" class="header-tool-btn btn-translit-pill" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi">
+          <i class="fas fa-language"></i>
+          <span class="tool-btn-text">Transliterasi</span>
         </button>
 
         <!-- View Modes Switcher in Header (Al-Raqaiq Style) -->
@@ -615,13 +619,32 @@
     </div>
   </div>
 
+  <!-- Transliterasi Modal -->
+  <div id="translitModal" class="modal-backdrop">
+    <div class="modal-card summary-modal-card translit-modal-card">
+      <div class="modal-header">
+        <div class="summary-modal-badge">KAEDAH TRANSLITERASI ARAB–RUMI APLIKASI</div>
+        <button type="button" class="modal-close-btn" id="closeTranslitModal" aria-label="Tutup">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body summary-modal-body" id="translitModalBody"></div>
+      <div class="summary-modal-footer">
+        <span style="font-size:0.82rem;color:var(--text-muted);margin-right:auto;">Piawaian Akademik · JAKIM / DBP — <em>Risālah Da‘watunā</em></span>
+        <button type="button" class="btn-modal-action btn-modal-close-main" id="footerCloseTranslitModal">
+          <i class="fas fa-check"></i> <span>Tutup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast">Notifikasi</div>
 
   <!-- Scripts -->
   <script src="data/risalah_data.js?v=124_clean"></script>
   <script src="data/risalah_quiz.js?v=127_quiz5jenis"></script>
-  <script src="js/app.js?v=127_quiz5jenis"></script>
+  <script src="js/app.js?v=128_translit"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
