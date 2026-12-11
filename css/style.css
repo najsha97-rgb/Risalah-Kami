@@ -1994,7 +1994,7 @@ input, textarea, select, [contenteditable="true"] {
 /* ==========================================================================
    Responsive
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .app-header {
     height: auto;
     min-height: 60px;
