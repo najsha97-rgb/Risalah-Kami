@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css?v=129_extras">
+  <link rel="stylesheet" href="css/style.css?v=130_bilingual">
 </head>
 <body>
   <!-- Reading Progress Bar -->
@@ -285,6 +285,19 @@
                 <i class="fas fa-bolt"></i> <span>Intisari Fasal</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Bilingual M/A | BM | BA & Tasykil / Arabic TTS Toolbar -->
+        <div class="bilingual-toolbar" id="bilingualToolbar">
+          <div class="lang-mode-group" role="group" aria-label="Pilihan Bahasa Paparan">
+            <button type="button" class="lang-mode-btn active" data-lang="bilingual" title="Paparan Dwibahasa (Melayu &amp; Arab)">M/A</button>
+            <button type="button" class="lang-mode-btn" data-lang="melayu" title="Bahasa Melayu Sahaja">BM</button>
+            <button type="button" class="lang-mode-btn" data-lang="arab" title="Teks Bahasa Arab Asal Sahaja">BA</button>
+          </div>
+          <div class="bilingual-tools-right">
+            <button type="button" id="tasykilToggleBtn" class="bilingual-tool-btn" title="Tukar paparan baris huruf Arab (Tasykil)">Tasykil: HIDUP</button>
+            <button type="button" id="btnListenAllArabic" class="bilingual-tool-btn ar-listen-all" title="Dengar kesemua teks Arab fasal ini">▶ Dengar Arab</button>
           </div>
         </div>
 
@@ -723,10 +736,10 @@
   <div id="toast" class="toast">Notifikasi</div>
 
   <!-- Scripts -->
-  <script src="data/risalah_data.js?v=129_extras"></script>
-  <script src="data/risalah_extras.js?v=129_extras"></script>
-  <script src="data/risalah_quiz.js?v=129_extras"></script>
-  <script src="js/app.js?v=129_extras"></script>
+  <script src="data/risalah_data.js?v=130_bilingual"></script>
+  <script src="data/risalah_extras.js?v=130_bilingual"></script>
+  <script src="data/risalah_quiz.js?v=130_bilingual"></script>
+  <script src="js/app.js?v=130_bilingual"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>

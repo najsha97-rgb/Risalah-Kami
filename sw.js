@@ -3,15 +3,15 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v129-extras';
+const CACHE_NAME = 'risalah-kami-v130-bilingual';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css?v=129_extras',
-  './js/app.js?v=129_extras',
-  './data/risalah_data.js?v=129_extras',
+  './css/style.css?v=130_bilingual',
+  './js/app.js?v=130_bilingual',
+  './data/risalah_data.js?v=130_bilingual',
   './data/risalah_data.json',
-  './data/risalah_extras.js?v=129_extras',
-  './data/risalah_quiz.js?v=129_extras',
+  './data/risalah_extras.js?v=130_bilingual',
+  './data/risalah_quiz.js?v=130_bilingual',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',

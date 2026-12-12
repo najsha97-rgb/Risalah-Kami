@@ -49,10 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
     arVoice: localStorage.getItem('risalah_ar_voice') || '',
     ttsRate: parseFloat(localStorage.getItem('risalah_tts_rate') || '0.95') || 0.95,
     ttsSessionId: 0,
-    speakingQuoteIdx: null
+    speakingQuoteIdx: null,
+    langMode: localStorage.getItem('risalah_lang_mode') || 'bilingual', // 'bilingual', 'melayu', 'arab'
+    showTasykil: localStorage.getItem('risalah_show_tasykil') !== 'false'
   };
   let currentArabicUtterance = null;
   const quotePlaylist = { active: false, list: [], index: 0, timer: null };
+  const arSectionPlaylist = { active: false, items: [], index: 0, timer: null };
   let currentModalSummaryContext = null;
 
   // DOM Elements
@@ -1220,8 +1223,91 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Render Active Section Content
+  // Render Active Section Content (Bilingual M/A | BM | BA)
+  function isArabicShortHeading(txt) {
+    const t = (txt || '').trim();
+    if (!t || t.length > 62) return false;
+    if (/[،.؟!]$/.test(t) && t.length > 35) return false;
+    if (t.startsWith('(') || t.startsWith('ـ') || t.startsWith('1 ') || t.startsWith('2 ')) return false;
+    return !/\s+(أن|إن|في|على|من|إلى|التي|الذي|وإن|فإن)\s+/.test(t) || t.length < 36;
+  }
+
+  function formatDisplayArabic(txt) {
+    const raw = (txt || '').trim();
+    return state.showTasykil ? raw : stripHarakat(raw);
+  }
+
+  function syncBilingualToolbar() {
+    const tb = document.getElementById('bilingualToolbar');
+    if (tb) {
+      tb.querySelectorAll('.lang-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.langMode);
+      });
+    }
+    const grid = activeChapterContent ? activeChapterContent.querySelector('.bilingual-reader-grid') : null;
+    if (grid) {
+      grid.setAttribute('data-lang', state.langMode);
+    }
+    const tkBtn = document.getElementById('tasykilToggleBtn');
+    if (tkBtn) {
+      tkBtn.textContent = state.showTasykil ? 'Tasykil: HIDUP' : 'Tasykil: PADAM';
+      tkBtn.classList.toggle('is-active', state.showTasykil);
+    }
+    const allBtn = document.getElementById('btnListenAllArabic');
+    if (allBtn) {
+      allBtn.textContent = arSectionPlaylist.active ? '⏹ Henti Arab' : '▶ Dengar Arab';
+      allBtn.classList.toggle('is-playing', arSectionPlaylist.active);
+    }
+  }
+
+  function stopArSectionPlaylist() {
+    if (arSectionPlaylist.timer) {
+      clearTimeout(arSectionPlaylist.timer);
+      arSectionPlaylist.timer = null;
+    }
+    arSectionPlaylist.active = false;
+    document.querySelectorAll('.risalah-ar-para-row.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+    syncBilingualToolbar();
+  }
+
+  function playArSectionAt(pos) {
+    if (!arSectionPlaylist.active || pos >= arSectionPlaylist.items.length) {
+      stopArSectionPlaylist();
+      return;
+    }
+    arSectionPlaylist.index = pos;
+    const item = arSectionPlaylist.items[pos];
+    document.querySelectorAll('.risalah-ar-para-row.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+    if (item.el) {
+      item.el.classList.add('is-speaking');
+      try { item.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }
+    syncBilingualToolbar();
+    speakArabicText(item.raw, null, () => {
+      if (!arSectionPlaylist.active) return;
+      arSectionPlaylist.timer = setTimeout(() => playArSectionAt(pos + 1), 280);
+    });
+  }
+
+  function toggleListenAllArabicSection() {
+    if (arSectionPlaylist.active) {
+      stopArabicSpeech();
+      return;
+    }
+    const rows = Array.from(document.querySelectorAll('.risalah-col-ar .risalah-ar-para-row[data-raw-ar]'));
+    if (!rows.length) {
+      showToast('Tiada teks Arab tersedia untuk fasal ini.');
+      return;
+    }
+    stopArabicSpeech();
+    arSectionPlaylist.active = true;
+    arSectionPlaylist.items = rows.map(el => ({ el, raw: el.dataset.rawAr || '' }));
+    arSectionPlaylist.index = 0;
+    playArSectionAt(0);
+  }
+
   function renderActiveSection(opts = {}) {
+    stopArabicSpeech();
     const risalah = getCurrentRisalah();
     const sec = risalah.sections[state.currentSectionIndex];
     if (!sec) return;
@@ -1245,18 +1331,58 @@ document.addEventListener('DOMContentLoaded', () => {
       .trim();
     activeSectionHeading.textContent = cleanHeading || sec.title;
 
-    // Render HTML Content
-    activeChapterContent.innerHTML = sec.html;
+    // Render Bilingual Layout (BM + Arabic)
+    const arParas = Array.isArray(sec.arabic_paragraphs) ? sec.arabic_paragraphs : [];
+    const arColHtml = arParas.length
+      ? `
+        <div class="risalah-ar-col-header">
+          <span>النَّصُّ الْعَرَبِيُّ الْأَصْلِيُّ</span>
+          <span style="font-family:var(--font-sans);font-size:0.75rem;color:var(--text-muted);">${arParas.length} perenggan</span>
+        </div>
+        ${arParas.map((rawPara, pIdx) => {
+          const disp = escHtml(formatDisplayArabic(rawPara));
+          if (isArabicShortHeading(rawPara) && pIdx === 0 || (isArabicShortHeading(rawPara) && rawPara.length < 40 && !rawPara.includes('(') && !rawPara.includes(':'))) {
+            return `<div class="risalah-ar-heading-row" data-raw-ar="${escHtml(rawPara)}">${disp}</div>`;
+          }
+          return `
+            <div class="risalah-ar-para-row" data-ar-idx="${pIdx}" data-raw-ar="${escHtml(rawPara)}">
+              <div class="risalah-ar-para-text">${disp}</div>
+              <button type="button" class="risalah-ar-speak-btn" title="Dengar perenggan Arab">🔊</button>
+            </div>
+          `;
+        }).join('')}
+      `
+      : `<div class="risalah-ar-para-row"><div class="risalah-ar-para-text" style="text-align:center;color:var(--text-muted);">Teks Arab penuh sedang diselaraskan.</div></div>`;
 
-    // Safety pass: Pastikan sebarang teks Arab dalam tajuk (h1-h6) atau kurungan berformat Almarai Gold
-    activeChapterContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p').forEach(el => {
-      if (/[\u0600-\u06FF]/.test(el.innerHTML)) {
-        // Jika el adalah heading dan belum ada pembungkus arabic-inline-almarai
-        if (/^h[1-6]$/i.test(el.tagName) && !el.querySelector('.arabic-inline-almarai')) {
-          el.innerHTML = el.innerHTML.replace(/([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\s\.\,\?\:\!ـ\-]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]|[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF])/g, '<span class="arabic-inline-almarai" dir="rtl">$1</span>');
-        }
+    activeChapterContent.innerHTML = `
+      <div class="bilingual-reader-grid" data-lang="${escHtml(state.langMode)}">
+        <div class="risalah-col-ms">${sec.html}</div>
+        <div class="risalah-col-ar" dir="rtl" lang="ar">${arColHtml}</div>
+      </div>
+    `;
+
+    // Bind per-paragraph Arabic TTS buttons
+    activeChapterContent.querySelectorAll('.risalah-ar-para-row .risalah-ar-speak-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.risalah-ar-para-row');
+        if (!row) return;
+        stopArSectionPlaylist();
+        document.querySelectorAll('.risalah-ar-para-row.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+        row.classList.add('is-speaking');
+        speakArabicText(row.dataset.rawAr || '', null, () => {
+          row.classList.remove('is-speaking');
+        });
+      });
+    });
+
+    // Safety pass: Pastikan sebarang teks Arab dalam tajuk (h1-h6) berformat Almarai Gold
+    activeChapterContent.querySelectorAll('.risalah-col-ms h1, .risalah-col-ms h2, .risalah-col-ms h3, .risalah-col-ms h4, .risalah-col-ms h5, .risalah-col-ms h6').forEach(el => {
+      if (/[\u0600-\u06FF]/.test(el.innerHTML) && !el.querySelector('.arabic-inline-almarai')) {
+        el.innerHTML = el.innerHTML.replace(/([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\s\.\,\?\:\!ـ\-]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]|[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF])/g, '<span class="arabic-inline-almarai" dir="rtl">$1</span>');
       }
     });
+
+    syncBilingualToolbar();
 
     // Highlight in sidebar & update Last Read marker
     saveLastRead(risalah, state.currentSectionIndex);
@@ -1511,6 +1637,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function stopArabicSpeech() {
     clearQuotePlaylistTimer();
     quotePlaylist.active = false;
+    if (arSectionPlaylist.timer) {
+      clearTimeout(arSectionPlaylist.timer);
+      arSectionPlaylist.timer = null;
+    }
+    arSectionPlaylist.active = false;
+    document.querySelectorAll('.risalah-ar-para-row.is-speaking').forEach(el => el.classList.remove('is-speaking'));
     state.ttsSessionId++;
     state.speakingQuoteIdx = null;
     currentArabicUtterance = null;
@@ -1518,6 +1650,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
     syncQuoteAudioUI();
+    syncBilingualToolbar();
   }
 
   function speakArabicText(arText, qIdx, onDone = null) {
@@ -2162,6 +2295,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Bilingual Toolbar (M/A | BM | BA, Tasykil, Listen All)
+    const bilingualToolbar = document.getElementById('bilingualToolbar');
+    if (bilingualToolbar) {
+      bilingualToolbar.querySelectorAll('.lang-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.langMode = btn.dataset.lang || 'bilingual';
+          localStorage.setItem('risalah_lang_mode', state.langMode);
+          syncBilingualToolbar();
+        });
+      });
+    }
+    document.getElementById('tasykilToggleBtn')?.addEventListener('click', () => {
+      state.showTasykil = !state.showTasykil;
+      localStorage.setItem('risalah_show_tasykil', String(state.showTasykil));
+      document.querySelectorAll('.risalah-col-ar [data-raw-ar]').forEach(el => {
+        const txt = formatDisplayArabic(el.dataset.rawAr || '');
+        const textBox = el.classList.contains('risalah-ar-heading-row') ? el : el.querySelector('.risalah-ar-para-text');
+        if (textBox) textBox.textContent = txt;
+      });
+      syncBilingualToolbar();
+    });
+    document.getElementById('btnListenAllArabic')?.addEventListener('click', toggleListenAllArabicSection);
+
     // Header Mode Tabs
     headerTabBtns.forEach(btn => {
       btn.addEventListener('click', () => switchViewMode(btn.dataset.mode));
@@ -2519,9 +2675,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const matches = [];
+    const escReg = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     RISALAH_DATA.forEach(r => {
       r.sections.forEach((sec, sIdx) => {
-        const plainText = sec.html.replace(/<[^>]+>/g, ' ');
+        const plainBm = sec.html.replace(/<[^>]+>/g, ' ');
+        const plainAr = Array.isArray(sec.arabic_paragraphs) ? sec.arabic_paragraphs.join(' ') : '';
+        const plainText = `${plainBm} ${plainAr}`;
         const matchIdx = plainText.toLowerCase().indexOf(q);
         if (matchIdx !== -1) {
           const start = Math.max(0, matchIdx - 40);
@@ -2530,7 +2689,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (start > 0) snippet = '...' + snippet;
           if (end < plainText.length) snippet = snippet + '...';
 
-          const regex = new RegExp(`(${q})`, 'gi');
+          const regex = new RegExp(`(${escReg})`, 'gi');
           const highlightedSnippet = snippet.replace(regex, '<mark style="background:#F59E0B;color:#000;border-radius:2px;padding:0 2px;">$1</mark>');
 
           matches.push({
