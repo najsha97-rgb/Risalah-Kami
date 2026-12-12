@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-label="EMPAT GOLONGAN MANUSIA (AṢNĀF ARBA‘AH) &amp; FIQH IKHTILAF">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#03120d"/>
+      <stop offset="55%" stop-color="#062218"/>
+      <stop offset="100%" stop-color="#0a1622"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="460" rx="20" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="892" height="432" rx="16" fill="none" stroke="rgba(16,185,129,0.35)" stroke-width="1.5"/>
+  <text x="460" y="48" text-anchor="middle" fill="#FEF08A" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">EMPAT GOLONGAN MANUSIA (AṢNĀF ARBA‘AH) &amp; FIQH IKHTILAF</text>
+  <text x="460" y="72" text-anchor="middle" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="500">Strategi Santunan Medan dalam Risālah Da‘watunā (Fasal 05 &amp; Fasal 16)</text>
+
+  <g transform="translate(36,104)">
+    <rect x="0" y="0" width="416" height="145" rx="14" fill="rgba(6,95,70,0.42)" stroke="#10B981" stroke-width="1.5"/>
+    <text x="20" y="32" fill="#6EE7B7" font-size="15" font-weight="800">1. Golongan Mukmin (المُؤْمِن)</text>
+    <text x="20" y="58" fill="#ECFDF5" font-size="13">• Telah yakin dengan kebenaran Islam dan fikrah perjuangan.</text>
+    <text x="20" y="80" fill="#ECFDF5" font-size="13">• Terus diseru menyertai saf amal dan memikul beban taklif.</text>
+    <text x="20" y="106" fill="#FEF08A" font-size="12.5" font-weight="700">Tindakan Dakwah: Libatkan segera dalam gerak kerja berjemaah.</text>
+  </g>
+  <g transform="translate(468,104)">
+    <rect x="0" y="0" width="416" height="145" rx="14" fill="rgba(12,74,110,0.42)" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="20" y="32" fill="#7DD3FC" font-size="15" font-weight="800">2. Golongan Mutaraddid (المُتَرَدِّد)</text>
+    <text x="20" y="58" fill="#F0F9FF" font-size="13">• Hati terbuka kepada kebaikan namun masih kabur tentang hala tuju.</text>
+    <text x="20" y="80" fill="#F0F9FF" font-size="13">• Perlukan pencerahan berhikmah tanpa paksaan atau cercaan.</text>
+    <text x="20" y="106" fill="#FEF08A" font-size="12.5" font-weight="700">Tindakan Dakwah: Bimbing secara bertahap dan mesra ilmu.</text>
+  </g>
+  <g transform="translate(36,265)">
+    <rect x="0" y="0" width="416" height="145" rx="14" fill="rgba(180,83,9,0.34)" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="20" y="32" fill="#FDE68A" font-size="15" font-weight="800">3. Pencari Manfaat (النَّافِع / المُسْتَفِيد)</text>
+    <text x="20" y="58" fill="#FFFBEB" font-size="13">• Mendekati gerakan hanya apabila wujud habuan duniawi atau pangkat.</text>
+    <text x="20" y="80" fill="#FFFBEB" font-size="13">• Dakwah dijelaskan bersih daripada keuntungan kebendaan sementara.</text>
+    <text x="20" y="106" fill="#FEF08A" font-size="12.5" font-weight="700">Tindakan Dakwah: Tapis niat dan utamakan ganjaran ukhrawi.</text>
+  </g>
+  <g transform="translate(468,265)">
+    <rect x="0" y="0" width="416" height="145" rx="14" fill="rgba(136,19,55,0.40)" stroke="#FDA4AF" stroke-width="1.5"/>
+    <text x="20" y="32" fill="#FDA4AF" font-size="15" font-weight="800">4. Penentang / Berprasangka (المُتَحَامِل)</text>
+    <text x="20" y="58" fill="#FFF1F2" font-size="13">• Memusuhi kerana salah faham, hasad, atau kejahilan terhadap hakikat.</text>
+    <text x="20" y="80" fill="#FFF1F2" font-size="13">• Dihadapi dengan sabar, akhlak luhur, dan doa hidayah Al-Quran.</text>
+    <text x="20" y="106" fill="#FEF08A" font-size="12.5" font-weight="700">Prinsip Tambahan: Fiqh Ikhtilaf menyatukan umat pada asas usul.</text>
+  </g>
+
+</svg>

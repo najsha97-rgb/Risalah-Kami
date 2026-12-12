@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-label="PETA KESINAMBUNGAN TETRALOGI RISALAH KAMI">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#03120d"/>
+      <stop offset="55%" stop-color="#062218"/>
+      <stop offset="100%" stop-color="#0a1622"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="460" rx="20" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="892" height="432" rx="16" fill="none" stroke="rgba(16,185,129,0.35)" stroke-width="1.5"/>
+  <text x="460" y="48" text-anchor="middle" fill="#FEF08A" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">PETA KESINAMBUNGAN TETRALOGI RISALAH KAMI</text>
+  <text x="460" y="72" text-anchor="middle" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="500">Urutan Pedagogi Fikrah Al-Imām Ḥasan al-Bannā daripada Pembinaan Diri hingga Peneraju Peradaban</text>
+
+  <g transform="translate(36,105)">
+    <rect x="0" y="0" width="196" height="270" rx="14" fill="rgba(6,95,70,0.45)" stroke="#10B981" stroke-width="2"/>
+    <circle cx="98" cy="42" r="22" fill="url(#emeraldGrad)"/>
+    <text x="98" y="48" text-anchor="middle" fill="#FFF" font-size="15" font-weight="800">01</text>
+    <text x="98" y="88" text-anchor="middle" fill="#FEF08A" font-size="16" font-weight="800">DA‘WATUNĀ</text>
+    <text x="98" y="112" text-anchor="middle" fill="#6EE7B7" font-size="14" font-family="Amiri, serif">دعوتنا (21 Fasal)</text>
+    <line x1="24" y1="128" x2="172" y2="128" stroke="rgba(110,231,183,0.3)"/>
+    <text x="98" y="154" text-anchor="middle" fill="#ECFDF5" font-size="12.5" font-weight="700">Jati Diri &amp; Keikhlasan</text>
+    <text x="98" y="178" text-anchor="middle" fill="#D1FAE5" font-size="11.5">• Al-Muṣāraḥah &amp; Al-Barā’ah</text>
+    <text x="98" y="198" text-anchor="middle" fill="#D1FAE5" font-size="11.5">• 4 Golongan Manusia</text>
+    <text x="98" y="218" text-anchor="middle" fill="#D1FAE5" font-size="11.5">• Batas Nasionalisme</text>
+    <text x="98" y="238" text-anchor="middle" fill="#D1FAE5" font-size="11.5">• Fiqh al-Ikhtilaf &amp; Rawatan</text>
+  </g>
+  <polygon points="240,235 256,243 240,251" fill="#F59E0B"/>
+  <g transform="translate(262,105)">
+    <rect x="0" y="0" width="196" height="270" rx="14" fill="rgba(12,74,110,0.45)" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="98" cy="42" r="22" fill="url(#cyanGrad)"/>
+    <text x="98" y="48" text-anchor="middle" fill="#FFF" font-size="15" font-weight="800">02</text>
+    <text x="98" y="88" text-anchor="middle" fill="#FEF08A" font-size="15.5" font-weight="800">ILĀ AYYI SYAI’</text>
+    <text x="98" y="112" text-anchor="middle" fill="#7DD3FC" font-size="13.5" font-family="Amiri, serif">إلى أي شيء (30 Fasal)</text>
+    <line x1="24" y1="128" x2="172" y2="128" stroke="rgba(125,211,252,0.3)"/>
+    <text x="98" y="154" text-anchor="middle" fill="#F0F9FF" font-size="12.5" font-weight="700">Matlamat &amp; Neraca</text>
+    <text x="98" y="178" text-anchor="middle" fill="#E0F2FE" font-size="11.5">• Al-Miqyās al-Qur’ānī</text>
+    <text x="98" y="198" text-anchor="middle" fill="#E0F2FE" font-size="11.5">• Siasah Syar‘iyyah</text>
+    <text x="98" y="218" text-anchor="middle" fill="#E0F2FE" font-size="11.5">• 4 Rukun Jiwa &amp; Ruhbān</text>
+    <text x="98" y="238" text-anchor="middle" fill="#E0F2FE" font-size="11.5">• 5 Fasa Kisah Nabi Mūsā</text>
+  </g>
+  <polygon points="466,235 482,243 466,251" fill="#F59E0B"/>
+  <g transform="translate(488,105)">
+    <rect x="0" y="0" width="196" height="270" rx="14" fill="rgba(180,83,9,0.35)" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="98" cy="42" r="22" fill="url(#goldGrad)"/>
+    <text x="98" y="48" text-anchor="middle" fill="#030E0A" font-size="15" font-weight="800">03</text>
+    <text x="98" y="88" text-anchor="middle" fill="#FEF08A" font-size="15.5" font-weight="800">HAL NAḤNU</text>
+    <text x="98" y="112" text-anchor="middle" fill="#FDE68A" font-size="13.5" font-family="Amiri, serif">هل نحن (10 Fasal)</text>
+    <line x1="24" y1="128" x2="172" y2="128" stroke="rgba(253,230,138,0.3)"/>
+    <text x="98" y="154" text-anchor="middle" fill="#FFFBEB" font-size="12.5" font-weight="700">Amali &amp; Pembinaan Rijal</text>
+    <text x="98" y="178" text-anchor="middle" fill="#FEF3C7" font-size="11.5">• Projek Nyata &amp; Dana Sendiri</text>
+    <text x="98" y="198" text-anchor="middle" fill="#FEF3C7" font-size="11.5">• Pembinaan Rijal Mukmin</text>
+    <text x="98" y="218" text-anchor="middle" fill="#FEF3C7" font-size="11.5">• Institusi Solat, Zakat &amp; Jihad</text>
+    <text x="98" y="238" text-anchor="middle" fill="#FEF3C7" font-size="11.5">• Tiga Hak Al-Quran</text>
+  </g>
+  <polygon points="692,235 708,243 692,251" fill="#F59E0B"/>
+  <g transform="translate(714,105)">
+    <rect x="0" y="0" width="170" height="270" rx="14" fill="rgba(136,19,55,0.42)" stroke="#FDA4AF" stroke-width="2"/>
+    <circle cx="85" cy="42" r="22" fill="url(#roseGrad)"/>
+    <text x="85" y="48" text-anchor="middle" fill="#FFF" font-size="15" font-weight="800">04</text>
+    <text x="85" y="88" text-anchor="middle" fill="#FEF08A" font-size="15" font-weight="800">MUHIMMATUNĀ</text>
+    <text x="85" y="112" text-anchor="middle" fill="#FBCFE8" font-size="13.5" font-family="Amiri, serif">مهمتنا (12 Fasal)</text>
+    <line x1="18" y1="128" x2="152" y2="128" stroke="rgba(251,207,232,0.3)"/>
+    <text x="85" y="154" text-anchor="middle" fill="#FFF1F2" font-size="12" font-weight="700">Daulah &amp; Tamadun</text>
+    <text x="85" y="178" text-anchor="middle" fill="#FFE4E6" font-size="11">• Krisis Barat Materialistik</text>
+    <text x="85" y="198" text-anchor="middle" fill="#FFE4E6" font-size="11">• 8 Sistem Negara Islam</text>
+    <text x="85" y="218" text-anchor="middle" fill="#FFE4E6" font-size="11">• 6 Peringkat Marātib</text>
+    <text x="85" y="238" text-anchor="middle" fill="#FFE4E6" font-size="11">• 6 Bekalan &amp; Bai‘ah</text>
+  </g>
+  <rect x="110" y="394" width="700" height="36" rx="18" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="1"/>
+  <text x="460" y="417" text-anchor="middle" fill="#6EE7B7" font-size="13" font-weight="700">Kesinambungan Manhaj: Identiti Da‘i  ➔  Visi Wahyu  ➔  Disiplin Amal  ➔  Kepimpinan Tamadun (73 Fasal)</text>
+
+</svg>

@@ -442,7 +442,7 @@
         { opts: ['pembinaan jiwa (tarbiyatun-nufūs)', 'perang saudara', 'pinjaman asing'], ans: 0 },
         { opts: ['Syariat Allah', 'taklid Barat', 'adat jahiliah'], ans: 0 }
       ],
-      exp: 'Tarbiyah jiwa menjadi asas kebangkitan individu, manakala kedaulatan syariat memelihara keadilan masyarakat dan negara.'
+      exp: 'Tarbiah jiwa menjadi asas kebangkitan individu, manakala kedaulatan syariat memelihara keadilan masyarakat dan negara.'
     },
     {
       groupId: 'ila_ayyi_syai',

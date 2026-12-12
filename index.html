@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css?v=128_translit">
+  <link rel="stylesheet" href="css/style.css?v=129_extras">
 </head>
 <body>
   <!-- Reading Progress Bar -->
@@ -77,7 +77,16 @@
             <i class="fas fa-gem"></i> <span>Mutiara Hikmah</span>
           </button>
           <button class="header-tab-btn tab-ummah-pbi" data-mode="ummah_pbi" id="ummahPbiTabBtn">
-            <i class="fas fa-globe-asia text-cyan"></i> <span>Ummah & PBI</span>
+            <i class="fas fa-globe-asia text-cyan"></i> <span>Ummah &amp; PBI</span>
+          </button>
+          <button class="header-tab-btn" data-mode="modul" id="modulTabBtn">
+            <i class="fas fa-diagram-project text-emerald"></i> <span>Peta &amp; Infografik</span>
+          </button>
+          <button class="header-tab-btn" data-mode="glosari" id="glosariTabBtn">
+            <i class="fas fa-spell-check text-gold"></i> <span>Glosari (28)</span>
+          </button>
+          <button class="header-tab-btn" data-mode="arkib" id="arkibTabBtn">
+            <i class="fas fa-landmark text-pink"></i> <span>Arkib &amp; Dalil</span>
           </button>
           <button class="header-tab-btn" data-mode="quiz" id="quizTabBtn">
             <i class="fas fa-circle-check text-emerald"></i> <span>Kuiz (56)</span>
@@ -168,6 +177,33 @@
             <span class="feat-desc">Sumbangan & Model 2026</span>
           </div>
           <span class="feat-badge badge-cyan">WAWASAN</span>
+        </div>
+
+        <div class="feat-card feat-emerald" id="featModulBtn">
+          <div class="feat-icon"><i class="fas fa-diagram-project"></i></div>
+          <div class="feat-info">
+            <span class="feat-title">Peta &amp; Infografik</span>
+            <span class="feat-desc">6 Rajah &amp; 16 Modul</span>
+          </div>
+          <span class="feat-badge badge-emerald">MODUL</span>
+        </div>
+
+        <div class="feat-card feat-gold" id="featGlosariBtn">
+          <div class="feat-icon"><i class="fas fa-spell-check"></i></div>
+          <div class="feat-info">
+            <span class="feat-title">Glosari Haraki</span>
+            <span class="feat-desc">28 Istilah Teras</span>
+          </div>
+          <span class="feat-badge badge-gold">ISTILAH</span>
+        </div>
+
+        <div class="feat-card feat-pink" id="featArkibBtn">
+          <div class="feat-icon"><i class="fas fa-landmark"></i></div>
+          <div class="feat-info">
+            <span class="feat-title">Arkib &amp; Dalil</span>
+            <span class="feat-desc">24 Dalil, Tokoh &amp; Rujukan</span>
+          </div>
+          <span class="feat-badge badge-pink">SANAD</span>
         </div>
 
         <div class="feat-card feat-emerald" id="featDocsBtn">
@@ -454,7 +490,52 @@
         </div>
       </section>
 
-      <!-- View Container 5: Kuiz Pengukuhan 5 Jenis -->
+      <!-- View Container 5: Peta Konsep, 6 Infografik SVG & 16 Modul -->
+      <section id="modulView" class="view-panel">
+        <div class="section-intro-card">
+          <div class="intro-icon"><i class="fas fa-diagram-project text-emerald"></i></div>
+          <div class="intro-text">
+            <h3>Peta Tetralogi, 6 Infografik SVG &amp; 16 Modul Tadarus</h3>
+            <p>Visualisasi bersepadu merangkumi kesinambungan empat risalah, lapan tonggak daulah serta pautan pantas ke setiap fasal utama.</p>
+          </div>
+        </div>
+        <div id="modulGrid"></div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+        </div>
+      </section>
+
+      <!-- View Container 6: Glosari Istilah Haraki (28 Entri Dwibahasa) -->
+      <section id="glosariView" class="view-panel">
+        <div class="section-intro-card">
+          <div class="intro-icon"><i class="fas fa-spell-check text-gold"></i></div>
+          <div class="intro-text">
+            <h3>Glosari Istilah Teras Fikrah Haraki (28 Entri)</h3>
+            <p>Himpunan istilah teras berbahasa Arab dengan takrifan piawai JAKIM–DBP serta bacaan suara Arab terus pada setiap kad.</p>
+          </div>
+        </div>
+        <div id="glosariGrid"></div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+        </div>
+      </section>
+
+      <!-- View Container 7: Arkib Dalil Al-Quran/Hadis, Tokoh & Bibliografi -->
+      <section id="arkibView" class="view-panel">
+        <div class="section-intro-card">
+          <div class="intro-icon"><i class="fas fa-landmark text-pink"></i></div>
+          <div class="intro-text">
+            <h3>Arkib Dalil, Profil Tokoh Sejarah &amp; Bibliografi Rujukan</h3>
+            <p>Indeks 24 dalil utama Al-Quran dan Hadis Nabawi yang boleh diklik ke fasal sumber, profil 10 tokoh/tonggak sejarah, serta bibliografi lengkap.</p>
+          </div>
+        </div>
+        <div id="arkibGrid"></div>
+        <div class="view-bottom-home">
+          <button type="button" class="pager-btn pager-home-btn js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+        </div>
+      </section>
+
+      <!-- View Container 8: Kuiz Pengukuhan 5 Jenis -->
       <section id="quizView" class="view-panel">
         <div class="section-intro-card">
           <div class="intro-icon"><i class="fas fa-circle-check text-emerald"></i></div>
@@ -642,9 +723,10 @@
   <div id="toast" class="toast">Notifikasi</div>
 
   <!-- Scripts -->
-  <script src="data/risalah_data.js?v=124_clean"></script>
-  <script src="data/risalah_quiz.js?v=127_quiz5jenis"></script>
-  <script src="js/app.js?v=128_translit"></script>
+  <script src="data/risalah_data.js?v=129_extras"></script>
+  <script src="data/risalah_extras.js?v=129_extras"></script>
+  <script src="data/risalah_quiz.js?v=129_extras"></script>
+  <script src="js/app.js?v=129_extras"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>

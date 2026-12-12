@@ -154,7 +154,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: 68px;
+  min-height: 68px;
+  height: auto;
+  padding: 6px 0;
   background: var(--bg-header);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -172,6 +174,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 .brand-wrapper {
@@ -236,7 +240,9 @@ body {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .header-tool-btn {
@@ -262,15 +268,22 @@ body {
   box-shadow: 0 4px 14px var(--gold-glow);
 }
 
-/* Header Mode Tabs (Versi Penuh, Ringkasan, Mutiara Hikmah) */
+/* Header Mode Tabs (Versi Penuh, Ringkasan, Mutiara Hikmah, Peta, Glosari, Arkib, Kuiz) */
 .header-mode-tabs {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   background: rgba(14, 34, 26, 0.9);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  padding: 3px 5px;
+  border-radius: 16px;
+  padding: 3px 6px;
+  max-width: 100%;
+}
+
+[data-theme="light"] .header-mode-tabs {
+  background: rgba(230, 239, 234, 0.96);
 }
 
 .header-tab-btn {
@@ -358,7 +371,7 @@ body {
   background: var(--bg-sidebar);
   border-bottom: 1px solid var(--border-card);
   position: sticky;
-  top: 68px;
+  top: var(--app-header-h, 68px);
   z-index: 45;
   max-width: 100%;
   overflow: hidden;
@@ -2028,17 +2041,32 @@ input, textarea, select, [contenteditable="true"] {
   }
 
   .header-actions {
-    gap: 4px;
+    display: contents;
+  }
+
+  .header-tool-btn,
+  .font-controls,
+  .header-icon-btn {
     flex-shrink: 0;
   }
 
   .risalah-nav {
-    top: 60px;
+    top: var(--app-header-h, 112px);
   }
 
   .header-mode-tabs {
-    display: none;
-    /* Ditolak ke sub-bar jika mobile */
+    display: flex;
+    order: 99;
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 5px 6px;
+    gap: 4px;
+  }
+
+  .header-tab-btn {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    gap: 4px;
   }
 
   .tool-btn-text {
@@ -8018,3 +8046,256 @@ body::before {
 :root:not([data-theme="light"]) .translit-rumi-code { background: rgba(250, 204, 21, 0.16); color: #fde68a; }
 .translit-rules-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 6px; font-size: 0.87rem; line-height: 1.58; color: var(--text-main); }
 #footerCloseTranslitModal { background: #065f46 !important; color: #ffffff !important; border: 1px solid #047857 !important; }
+
+
+/* ==========================================================================
+   EXTRAS LAYERS: PETA & INFOGRAFIK, GLOSARI (28), ARKIB DALIL/TOKOH/BIBLIO
+   ========================================================================== */
+.extras-section-title {
+  margin: 1.4rem 0 0.85rem;
+  font-family: var(--font-outfit);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.extras-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.15rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+}
+
+.extras-search-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.extras-filter-chip {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.extras-filter-chip:hover {
+  color: var(--text-main);
+  border-color: var(--emerald-primary);
+}
+
+.extras-filter-chip.active {
+  background: linear-gradient(135deg, var(--emerald-primary), #047857);
+  color: #ffffff;
+  border-color: var(--emerald-light);
+}
+
+.svg-infographic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.svg-infographic-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.svg-infographic-card:hover {
+  border-color: var(--emerald-primary);
+  transform: translateY(-2px);
+}
+
+.svg-infographic-media {
+  background: #03120d;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.svg-infographic-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.svg-infographic-body {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.extras-pill-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald-light);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.extras-ar-sub {
+  font-family: var(--font-quran);
+  font-size: 1.08rem;
+  color: var(--text-gold);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.extras-jump-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.16));
+  border: 1px solid var(--border-subtle);
+  color: var(--text-gold);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.extras-jump-btn:hover {
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+  color: #000000;
+  border-color: var(--gold-light);
+}
+
+.module-grid,
+.glossary-grid,
+.dalil-grid,
+.scholar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.module-card,
+.glossary-card,
+.dalil-card,
+.scholar-card,
+.biblio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glossary-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.glossary-term {
+  font-family: var(--font-outfit);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.glossary-ar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.glossary-ar-text {
+  font-family: var(--font-quran);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-gold);
+  direction: rtl;
+}
+
+.extras-tts-btn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: var(--text-gold);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.extras-tts-btn:hover {
+  background: var(--gold-primary);
+  color: #000000;
+}
+
+.biblio-list {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.arkib-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .svg-infographic-grid,
+  .module-grid,
+  .glossary-grid,
+  .dalil-grid,
+  .scholar-grid {
+    grid-template-columns: 1fr;
+  }
+}
