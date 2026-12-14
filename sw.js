@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v131-tasykil';
+const CACHE_NAME = 'risalah-kami-v131-tasykil-tts4';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=131_tasykil',
