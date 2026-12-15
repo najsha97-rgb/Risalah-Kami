@@ -1634,6 +1634,55 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  var R2_AUDIO_BASE = 'https://pub-b787df2470f24616a37ee7897414a45b.r2.dev/08-risalah-kami';
+  var r2AudioKeys = new Set();
+  var ttsAudio = null;
+
+  function getTtsAudio() {
+    if (!ttsAudio) {
+      ttsAudio = new Audio();
+      ttsAudio.preload = 'auto';
+    }
+    return ttsAudio;
+  }
+
+  function audioHashKey(raw) {
+    const s = String(raw || '').replace(/\s+/g, ' ').trim();
+    let h1 = 0x811c9dc5;
+    let h2 = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+
+  async function loadR2AudioManifest() {
+    try {
+      const resp = await fetch(`${R2_AUDIO_BASE}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const payload = await resp.json();
+      if (payload && Array.isArray(payload.keys)) {
+        r2AudioKeys = new Set(payload.keys);
+        if (state.currentViewMode === 'quotes') renderQuotesVoiceBar();
+      }
+    } catch (_) {}
+  }
+
+  function stopR2Audio() {
+    if (!ttsAudio) return;
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    try {
+      ttsAudio.pause();
+      if (ttsAudio.getAttribute('src')) {
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+      }
+    } catch (_) {}
+  }
+
   function stopArabicSpeech() {
     clearQuotePlaylistTimer();
     quotePlaylist.active = false;
@@ -1646,6 +1695,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.ttsSessionId++;
     state.speakingQuoteIdx = null;
     currentArabicUtterance = null;
+    stopR2Audio();
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
@@ -1654,58 +1704,94 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function speakArabicText(arText, qIdx, onDone = null) {
-    if (!('speechSynthesis' in window)) {
+    const key = audioHashKey(arText);
+    const hasR2 = Boolean(key && r2AudioKeys.has(key));
+    if (!hasR2 && !('speechSynthesis' in window)) {
       showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
       return;
     }
     const voice = pickArabicVoice();
-    const synth = window.speechSynthesis;
-    const wasBusy = synth.speaking || synth.pending;
+    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    const wasBusy = synth ? (synth.speaking || synth.pending) : false;
     clearQuotePlaylistTimer();
     state.ttsSessionId++;
-    try { synth.cancel(); } catch (_) {}
-    try { if (synth.paused) synth.resume(); } catch (_) {}
-
-    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
-    const chunks = splitSpeechChunks(arText, isOnlineNeural);
-    if (!chunks.length) {
-      state.speakingQuoteIdx = null;
-      syncQuoteAudioUI();
-      return;
+    stopR2Audio();
+    if (synth) {
+      try { synth.cancel(); } catch (_) {}
+      try { if (synth.paused) synth.resume(); } catch (_) {}
     }
-    const myId = state.ttsSessionId;
-    state.speakingQuoteIdx = qIdx;
-    syncQuoteAudioUI();
 
-    let ci = 0;
-    const next = () => {
-      if (myId !== state.ttsSessionId || ci >= chunks.length) {
-        currentArabicUtterance = null;
+    const myId = state.ttsSessionId;
+    if (hasR2) {
+      state.speakingQuoteIdx = qIdx;
+      syncQuoteAudioUI();
+      const audio = getTtsAudio();
+      audio.src = `${R2_AUDIO_BASE}/${key}.mp3`;
+      audio.playbackRate = state.ttsRate || 0.95;
+      audio.onended = () => {
         if (myId === state.ttsSessionId) {
           state.speakingQuoteIdx = null;
           syncQuoteAudioUI();
           if (typeof onDone === 'function') onDone();
         }
+      };
+      audio.onerror = () => {
+        if (myId !== state.ttsSessionId) return;
+        if (synth && getArabicVoices().length) {
+          startSynth();
+          return;
+        }
+        stopArabicSpeech();
+        showToast('Gagal memuat audio Arab dari R2 — semak sambungan internet.');
+      };
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { if (audio.onerror) audio.onerror(); });
+      return;
+    }
+
+    const startSynth = () => {
+      if (!synth) { stopArabicSpeech(); return; }
+      const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
+      const chunks = splitSpeechChunks(arText, isOnlineNeural);
+      if (!chunks.length) {
+        state.speakingQuoteIdx = null;
+        syncQuoteAudioUI();
         return;
       }
-      const chunkText = chunks[ci++];
-      const u = new SpeechSynthesisUtterance(chunkText);
-      currentArabicUtterance = u;
-      if (voice) u.voice = voice;
-      u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
-      u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
-      u.onend = next;
-      u.onerror = e => {
-        if (currentArabicUtterance === u) currentArabicUtterance = null;
-        if (myId !== state.ttsSessionId) return;
-        if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-        stopArabicSpeech();
-        showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
+      state.speakingQuoteIdx = qIdx;
+      syncQuoteAudioUI();
+
+      let ci = 0;
+      const next = () => {
+        if (myId !== state.ttsSessionId || ci >= chunks.length) {
+          currentArabicUtterance = null;
+          if (myId === state.ttsSessionId) {
+            state.speakingQuoteIdx = null;
+            syncQuoteAudioUI();
+            if (typeof onDone === 'function') onDone();
+          }
+          return;
+        }
+        const chunkText = chunks[ci++];
+        const u = new SpeechSynthesisUtterance(chunkText);
+        currentArabicUtterance = u;
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
+        u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
+        u.onend = next;
+        u.onerror = e => {
+          if (currentArabicUtterance === u) currentArabicUtterance = null;
+          if (myId !== state.ttsSessionId) return;
+          if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+          stopArabicSpeech();
+          showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
+        };
+        try { if (synth.paused) synth.resume(); } catch {}
+        synth.speak(u);
       };
-      try { if (synth.paused) synth.resume(); } catch (_) {}
-      synth.speak(u);
+      if (wasBusy) { setTimeout(next, 60); } else { next(); }
     };
-    if (wasBusy) { setTimeout(next, 60); } else { next(); }
+    startSynth();
   }
 
   function getPlayableQuoteItems() {
@@ -1744,7 +1830,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderQuotesVoiceBar() {
     const bar = document.getElementById('quotesVoiceBar');
     if (!bar) return;
-    if (!('speechSynthesis' in window)) {
+    const hasR2 = r2AudioKeys.size > 0;
+    if (!('speechSynthesis' in window) && !hasR2) {
       bar.style.display = 'none';
       return;
     }
@@ -1763,13 +1850,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" class="quote-action-btn" id="btnNextQuoteAudio" title="Mutiara seterusnya"><i class="fas fa-forward-step"></i></button>
       </div>
       <span class="quote-audio-status" id="quotePlayStatus"></span>
-      ${voices.length
+      ${(voices.length || hasR2)
         ? `<span>🎙️ <strong>Suara Arab:</strong></span>
-           <select id="selRisalahArVoice" aria-label="Pilih suara Arab">${voices.map(v => {
-             const lbl = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
-             const sel = chosen && v.name === chosen.name ? 'selected' : '';
-             return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
-           }).join('')}</select>
+           <select id="selRisalahArVoice" aria-label="Pilih suara Arab">${voices.length
+             ? voices.map(v => {
+                 const lbl = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+                 const sel = chosen && v.name === chosen.name ? 'selected' : '';
+                 return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
+               }).join('')
+             : `<option value="">Audio Awan R2 (Hamed ar-SA · ${r2AudioKeys.size} segmen)</option>`}</select>
            <select id="selRisalahArRate" aria-label="Kelajuan bacaan">${rateOpts}</select>`
         : '<span>ℹ️ Tip: Guna pelayar Chrome, Firefox atau Edge (elak Samsung/Mi Browser) &amp; aktifkan pek Arab di Tetapan TTS telefon.</span>'}
     `;
@@ -1781,6 +1870,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('selRisalahArRate')?.addEventListener('change', e => {
       state.ttsRate = Number(e.target.value) || 0.95;
       localStorage.setItem('risalah_tts_rate', String(state.ttsRate));
+      if (ttsAudio && !ttsAudio.paused) ttsAudio.playbackRate = state.ttsRate;
     });
     document.getElementById('btnPlayAllQuotes')?.addEventListener('click', () => {
       if (quotePlaylist.active || state.speakingQuoteIdx !== null) {
@@ -2750,6 +2840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
+  loadR2AudioManifest();
   if ('speechSynthesis' in window) {
     window.speechSynthesis.addEventListener('voiceschanged', () => {
       if (state.currentViewMode === 'quotes') renderQuotesVoiceBar();

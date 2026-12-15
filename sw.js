@@ -3,11 +3,11 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v131-tasykil-tts5';
+const CACHE_NAME = 'risalah-kami-v131-tasykil-r2';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=131_tasykil',
-  './js/app.js?v=131_tasykil',
+  './js/app.js?v=131_tasykil_r2',
   './data/risalah_data.js?v=131_tasykil',
   './data/risalah_data.json',
   './data/risalah_extras.js?v=131_tasykil',
@@ -91,6 +91,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   // 1. Permintaan navigasi halaman (/ atau /index.html):
   // Sentiasa fetch laluan kanonik './' secara terus (status 200, elak 308 redirect Pretty URLs)
