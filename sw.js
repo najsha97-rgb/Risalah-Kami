@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v131-tasykil-r2-pbi-buku-infaq';
+const CACHE_NAME = 'risalah-kami-v131-tasykil-r2-pbi-buku-infaq-v2';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
