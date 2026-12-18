@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'risalah-kami-v131-tasykil-r2';
+const CACHE_NAME = 'risalah-kami-v131-tasykil-r2-pbi-buku';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=131_tasykil',
@@ -36,6 +36,7 @@ const ASSETS_TO_CACHE = [
   './docs/05_Sumbangan_Risalah_Kami_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.docx',
   './docs/05_Sumbangan_Risalah_Kami_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.md',
   './js/baqarah-player.js?v=1',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
 ];
 
 // Buang flag redirected dengan selamat (elak status < 200 seperti opaqueredirect)
